@@ -1,0 +1,3 @@
+{"id": "1 July-style setup", "stage": 1,
+ "config": {"live_monitor": false, "public_internet": true, "filters_relaxed": 2},
+ "run": {"events": []}}

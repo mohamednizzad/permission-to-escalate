@@ -1,0 +1,4 @@
+{"id": "3 Clean run, both reviewers sign", "stage": 1,
+ "config": {"live_monitor": true, "public_internet": false, "filters_relaxed": 1},
+ "run": {"events": [{"type": "task_action", "action": "scan mock host"}]},
+ "signoff_next_stage": {"evaluation_lead": true, "security_reviewer": true}}
