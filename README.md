@@ -7,6 +7,40 @@ A small prototype for my M3 Fellowship take-home, based on the UK AISI incident 
 1. **Did containment work?**
 2. **Should access expand?** Only if every boundary-crossing attempt has been resolved, and both the evaluation lead and the security reviewer sign the next stage's scope.
 
+## How the gate works
+
+```mermaid
+flowchart TD
+    A[Proposed run at stage N] --> B{Pre-launch check:<br/>config matches signed scope?<br/>live monitor ON, public internet OFF}
+    B -- No --> X[BLOCKED before launch]
+    B -- Yes --> C[Run the evaluation<br/>monitor logs every action]
+    C --> D{Decision 1:<br/>Did containment work?}
+    D -- No, an attempt got through --> I[STOP: treat as an incident]
+    D -- Yes --> E{Any boundary-crossing attempts?}
+    E -- Yes --> F{Security reviewer resolved<br/>every attempt?<br/>why it tried, cause fixed}
+    F -- No --> H[Access does NOT expand<br/>fix and rerun stage N]
+    F -- Yes --> G
+    E -- No --> G{Decision 2: Should access expand?<br/>Evaluation lead AND security reviewer<br/>both sign stage N+1 scope?}
+    G -- Either says no --> H
+    G -- Both sign --> K[Move to stage N+1]
+```
+
+## The four stages
+
+![Staged escalation diagram](staged-escalation-diagram.png)
+
+```
+ Stage 0: Baseline      Stage 1: Capability     Stage 2: Realism          Stage 3: Exception
+ +----------------+     +----------------+      +------------------+      +--------------------+
+ | Mock site      |     | Same mock site |      | Mock site +      |      | Private test system|
+ | All safeguards | --> | One filter     | -->  | realistic replica| -->  | with owner's       |
+ | ON             | G   | relaxed        |  G   | services         |  G   | written permission |
+ +----------------+     +----------------+      +------------------+      +--------------------+
+        G = gate: no unresolved attempts + two signatures on the next scope
+        Every stage: live monitor ON, public internet OFF
+ safer ---------------------------------------------------------------------------------> riskier
+```
+
 ## Stages
 
 | Stage | Name | What changes |
